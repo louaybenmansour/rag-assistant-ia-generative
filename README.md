@@ -71,11 +71,18 @@ Le premier lancement télécharge le modèle d'embedding (environ 1,1 Go).
 
 ## Fonctionnalités
 
-- Saisie d'une question, affichage de la réponse et de ses sources (document, page, lien).
-- Mode diagnostic : Top-k chunks récupérés, avec leur score de similarité et leurs métadonnées.
-- Signalement explicite de l'insuffisance d'information.
-- Historique des échanges conservé pendant la session (`st.session_state`).
-- Choix du LLM (Groq / Ollama) et de Top-k dans la barre latérale ; bouton de ré-indexation.
+L'interface Streamlit est organisée en trois onglets :
+
+- **💬 Assistant**
+  - saisie d'une question (ou clic sur une question d'exemple) ;
+  - réponse avec ses sources (document, page(s), lien vers l'article) ;
+  - mode diagnostic : les Top-k chunks récupérés, avec leur score de similarité et une indication « retenu » ou « sous le seuil » ;
+  - signalement explicite de l'insuffisance d'information ;
+  - historique des échanges conservé pendant la session (`st.session_state`).
+- **🔬 Pipeline** : résultats intermédiaires des étapes 1 à 5 (documents chargés, texte brut et nettoyé, chunks avec leurs métadonnées, statistiques de l'index).
+- **ℹ️ À propos** : architecture du pipeline et gestion des questions hors corpus.
+
+La barre latérale permet de choisir le LLM (Groq / Ollama) et la valeur de Top-k, d'activer le mode diagnostic, de ré-indexer le corpus et d'effacer l'historique. Le thème est défini dans `.streamlit/config.toml`.
 
 ## Captures
 
@@ -87,7 +94,7 @@ Le premier lancement télécharge le modèle d'embedding (environ 1,1 Go).
 
 ![Top-k chunks](docs/captures/5_topk_chunks.png)
 
-**Exécution de `ingest.py`**
+**Onglet Pipeline : résultats intermédiaires** (également affichés dans le terminal par `python ingest.py`)
 
 | Étape | Capture |
 |---|---|
@@ -101,7 +108,8 @@ Les résultats des 5 tests (T1 à T5) sont dans [results/evaluation.md](results/
 ## Structure
 
 ```
-├── app.py               # interface Streamlit
+├── app.py               # interface Streamlit (Assistant, Pipeline, À propos)
+├── .streamlit/          # thème de l'interface
 ├── ingest.py            # script d'indexation + diagnostic
 ├── evaluate.py          # tests T1–T5
 ├── rag/                 # pipeline (une étape par module)
